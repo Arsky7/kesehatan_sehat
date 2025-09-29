@@ -9,9 +9,10 @@ class Doctor extends Model
 {
     use HasFactory;
 
+    
     protected $fillable = [
         'name',
-        'specialist',
-        'image',
+        'specialization', 
+        'photo',          
     ];
 }

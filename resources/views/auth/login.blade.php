@@ -1,55 +1,61 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - NaturaMedika</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    @vite('resources/css/app.css')
 </head>
-<body class="min-h-screen flex items-center justify-center bg-emerald-50">
+<body class="bg-gray-100">
 
-  <div class="bg-white shadow-lg rounded-2xl w-full max-w-sm p-8">
-    <div class="flex flex-col items-center mb-6">
-      <img src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png" 
-           alt="Logo" class="w-12 h-12 mb-2">
-      <h1 class="text-xl font-bold text-emerald-700">NaturaMedika</h1>
+    <div class="flex justify-center items-center min-h-screen">
+        <div class="w-full max-w-md bg-white p-8 rounded-lg shadow-md">
+            <h2 class="text-2xl font-bold text-center mb-6">Login</h2>
+
+            @if (session('error'))
+                <div class="mb-4 text-red-600 text-sm">{{ session('error') }}</div>
+            @endif
+
+            @if ($errors->any())
+                <div class="mb-4">
+                    <ul class="list-disc list-inside text-sm text-red-600">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('login') }}">
+                @csrf
+
+                {{-- Email --}}
+                <div class="mb-4">
+                    <label for="email" class="block text-sm text-gray-600">Email</label>
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                        class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                {{-- Password --}}
+                <div class="mb-6">
+                    <label for="password" class="block text-sm text-gray-600">Password</label>
+                    <input id="password" type="password" name="password" required
+                        class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                {{-- Tombol Login --}}
+                <button type="submit"
+                    class="w-full bg-emerald-600 text-white py-2 px-4 rounded-lg hover:bg-emerald-700 transition">
+                    Login
+                </button>
+            </form>
+
+            <p class="mt-4 text-center text-sm">
+                Belum punya akun?
+                <a href="{{ route('register') }}" class="text-emerald-600 hover:underline">Daftar</a>
+            </p>
+        </div>
     </div>
 
-    <h2 class="text-lg font-semibold text-center mb-4 text-gray-700">Login</h2>
-
-    @if ($errors->any())
-      <div class="mb-4 text-red-600 text-sm">
-        <ul>
-          @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-          @endforeach
-        </ul>
-      </div>
-    @endif
-
-    <form action="{{ route('login') }}" method="POST" class="space-y-4">
-      @csrf
-      <div>
-        <label for="username" class="block text-sm text-gray-600">Username</label>
-        <input type="text" id="username" name="username" value="{{ old('username') }}"
-               class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
-      </div>
-
-      <div>
-        <label for="password" class="block text-sm text-gray-600">Password</label>
-        <input type="password" id="password" name="password"
-               class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
-      </div>
-
-      <button type="submit"
-              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 rounded-lg transition">
-        Login
-      </button>
-    </form>
-    <p class="text-sm text-center mt-4 text-gray-600">
-      Belum punya akun? 
-      <a href="{{ url('/register') }}" class="text-emerald-600 font-medium hover:underline">Daftar</a>
-    </p>
-  </div>
 </body>
 </html>

@@ -5,11 +5,10 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
 
 class LoginController extends Controller
 {
-    // Tampilkan halaman login
+    // Tampilkan form login
     public function showLoginForm()
     {
         return view('auth.login');
@@ -18,25 +17,20 @@ class LoginController extends Controller
     // Proses login
     public function login(Request $request)
     {
-        $request->validate([
-            'username' => 'required|string',
+        $credentials = $request->validate([
+            'email' => 'required|email',
             'password' => 'required|string',
         ]);
 
-        // Ambil user berdasarkan username dan password plain text
-        $user = User::where('username', $request->username)
-                    ->where('password', $request->password)
-                    ->first();
-
-        if ($user) {
-            Auth::login($user);
+        // Gunakan Auth::attempt (cek email & password hash)
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             return redirect()->intended('/dashboard');
         }
 
         return back()->withErrors([
-            'username' => 'Username atau password salah.',
-        ])->onlyInput('username');
+            'email' => 'Email atau password salah.',
+        ])->onlyInput('email');
     }
 
     // Logout
